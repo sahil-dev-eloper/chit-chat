@@ -1,6 +1,6 @@
-Kafka Chat Application (Spring Boot Backend)
+# Chit Chat (Spring Boot + Apache Kafka)
 
-This is a **backend-only chat application** built using **Spring Boot** and **Apache Kafka (KRaft mode)**. The application allows sending and receiving chat messages via REST API endpoints.
+A **chat application** built using **Spring Boot** and **Apache Kafka (KRaft mode)** with a lightweight web frontend served on `http://localhost:8080` and REST API endpoints.
 
 Kafka is run using **Docker**.
 
@@ -8,9 +8,9 @@ Kafka is run using **Docker**.
 
 ## **Features**
 
-- Send messages to a Kafka topic.
+- Send messages to a Kafka topic (`chat-message`).
 - Consume messages from the Kafka topic.
-- Fully backend-driven (REST APIs only).
+- Lightweight **Chit Chat** web UI served at `http://localhost:8080` with per-tab session identity, live name changing, round-trip diagnostics, and incoming message alerts.
 - Works with Kafka in **KRaft mode** (no Zookeeper needed).
 - Uses JSON serialization for messages.
 
@@ -31,20 +31,26 @@ Kafka is run using **Docker**.
 ```
 src/
 └── main/
-    └── java/
-        └── org/
-            └── example/
-                └── chatapplication/
-                    ├── config/
-                    │   └── KafkaConfig.java
-                    ├── controller/
-                    │   └── ChatController.java
-                    ├── producer/
-                    │   └── ChatProducer.java
-                    ├── consumer/
-                    │   └── ChatConsumer.java
-                    └── model/
-                        └── Messages.java
+    ├── java/
+    │   └── org/
+    │       └── example/
+    │           └── chatapplication/
+    │               ├── config/
+    │               │   └── KafkaConfig.java
+    │               ├── controller/
+    │               │   └── ChatController.java
+    │               ├── producer/
+    │               │   └── ChatProducer.java
+    │               ├── consumer/
+    │               │   └── ChatConsumer.java
+    │               └── model/
+    │                   └── Messages.java
+    └── resources/
+        ├── application.properties
+        └── static/
+            ├── index.html
+            ├── styles.css
+            └── app.js
 
 
 ```
@@ -55,23 +61,24 @@ src/
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/TornovDutta/ChatApplication.git
-cd ChatApplication
+git clone https://github.com/sahil-dev-eloper/chit-chat.git
+cd chit-chat
 ```
 
 ### 2. Start Kafka using Docker
 ```bash
-docker-compose up -d
+docker compose up -d
 ```
 
 ### 3. Start Spring Boot backend
 ```bash
-mvn spring-boot:run
+./mvnw spring-boot:run
 ```
+*(On Windows PowerShell: `.\mvnw.cmd spring-boot:run`)*
 
-### 4. Test the REST API
-- Send messages
-- View consumed messages
+### 4. Open Chit Chat or test the REST API
+- Open **http://localhost:8080** in one or more browser tabs
+- Or test directly via `GET` / `POST /api/message`
 
 ---
 
@@ -150,22 +157,23 @@ POST http://localhost:8080/api/message
 Content-Type: application/json
 
 {
-    "sender": "Tornov",
+    "sender": "Sahil",
     "content": "Hello Kafka",
-    "time": "2025-10-12T22:00:00"
+    "time": "2026-12-18T00:31:00"
 }
 ```
 
 ### Example Response (GET)
 
 ```json
-{
-
-  "sender": "Tornov",
-  "content": "Hello Kafka",
-  "time": "2025-10-12T22:00:00"
-
-}
+[
+  {
+    "senderId": "a1b2c3d4-...",
+    "sender": "Sahil",
+    "content": "Hello Kafka",
+    "time": "2026-12-18T00:31:00"
+  }
+]
 ```
 
 ---
@@ -173,7 +181,6 @@ Content-Type: application/json
 ## **Notes**
 
 - Kafka runs on port `9092`.
-- Spring Boot backend runs on port `8080`.
-- Messages are sent as plain strings to the Kafka topic `chat_topic`.
-- No frontend included , fully backend and REST API driven.
+- Spring Boot backend and Chit Chat UI run on port `8080`.
+- Messages are serialized as JSON to the Kafka topic `chat-message`.
 
