@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chit Chat — Spring Boot &amp; Apache Kafka</title>
+  <link rel="stylesheet" href="/styles.css?v=3" />
+</head>
+<body>
+  <div id="nameModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <form id="joinForm" class="modal-card" autocomplete="off">
+      <div class="modal-badge">Tab Session Identity</div>
+      <h2 id="modalTitle">What's your name?</h2>
+      <p class="modal-desc">
+        Enter a display name for this tab. You can change your name anytime while keeping the same person identity, and your identity is cleared automatically when you close this tab.
+      </p>
+      <input
+        id="joinNameInput"
+        type="text"
+        maxlength="40"
+        placeholder="e.g. Sahil, Alice, Bob..."
+        required
+      />
+      <button type="submit" class="btn btn-primary modal-submit">Join Chat</button>
+    </form>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">C</div>
+        <div>
+          <h1>Chit Chat</h1>
+          <p class="subtitle">Spring Boot &middot; Topic <code>chat-message</code></p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div id="healthPill" class="status-pill status-checking" title="Backend &amp; Actuator status">
+          <span class="dot"></span>
+          <span id="healthText">Checking...</span>
+        </div>
+        <span id="messageCount" class="count-badge">0 messages</span>
+        <button id="togglePollBtn" type="button" class="btn btn-ghost" title="Pause or resume auto-refresh">
+          Live: ON
+        </button>
+        <button id="refreshBtn" type="button" class="btn btn-ghost" title="Fetch messages now">
+          Refresh
+        </button>
+      </div>
+    </header>
+
+    <section class="identity-bar" aria-label="Tab session identity and diagnostics">
+      <div class="sender-group">
+        <div id="myAvatar" class="avatar avatar-sm" aria-hidden="true">?</div>
+        <div id="identityDisplay" class="identity-display">
+          <span class="identity-label">You:</span>
+          <strong id="currentNameLabel">--</strong>
+          <span id="personTag" class="person-tag" title="Unique per-tab person ID (preserved if you rename, destroyed when tab closes)">#----</span>
+          <button id="changeNameBtn" type="button" class="btn btn-ghost btn-sm">Change name</button>
+        </div>
+
+        <form id="renameForm" class="rename-form hidden" autocomplete="off">
+          <input id="renameInput" type="text" maxlength="40" placeholder="New name" aria-label="New display name" />
+          <button type="submit" class="btn btn-primary btn-sm">Save</button>
+          <button id="cancelRenameBtn" type="button" class="btn btn-ghost btn-sm">Cancel</button>
+        </form>
+      </div>
+
+      <div class="diagnostics" id="diagnostics">
+        <span class="diag-item">Last sync: <strong id="lastSync">--</strong></span>
+        <span class="diag-sep">&middot;</span>
+        <span class="diag-item">Round-trip: <strong id="roundTrip">--</strong></span>
+      </div>
+    </section>
+
+    <div id="errorBanner" class="error-banner hidden" role="alert"></div>
+
+    <div class="feed-wrapper">
+      <main id="chatFeed" class="chat-feed" aria-live="polite">
+        <div id="emptyState" class="empty-state">
+          <div class="empty-title">No messages yet</div>
+          <p>Open another tab at <code>localhost:8080</code> with a different name to test live multi-user chat via Kafka.</p>
+        </div>
+      </main>
+      <button id="newMsgBtn" type="button" class="new-msg-pill hidden">
+        &darr; New message
+      </button>
+    </div>
+
+    <form id="chatForm" class="composer" autocomplete="off">
+      <textarea
+        id="messageInput"
+        rows="1"
+        placeholder="Type a message... (Enter to send, Shift+Enter for new line)"
+        aria-label="Message content"
+      ></textarea>
+      <button id="sendBtn" type="submit" class="btn btn-primary">Send</button>
+    </form>
+  </div>
+
+  <script src="/app.js?v=3"></script>
+</body>
+</html>
